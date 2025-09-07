@@ -1,0 +1,12 @@
+import { Transform } from "stream";
+
+const upperCase = new Transform({
+  transform(chunk, encoding, callback) {
+    callback(null, chunk.toString().toUpperCase());
+  }
+});
+
+process.stdin.pipe(upperCase).pipe(process.stdout);
+
+
+
